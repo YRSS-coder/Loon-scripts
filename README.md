@@ -30,3 +30,24 @@ sub-traffic 去掉了 Surge 专属的 mitce 本机累计消耗行；ipcheck 的�
 - ip-group-purity（IP 纯净度批检）：需枚举策略组节点逐个指定出口发请求
 - tailscale-retry（Tailscale 重连）：需改 Surge [Tailscale] 配置段
 - network-info（Network Info Panel）：深度依赖 Surge 环境信息
+
+## 第三方托管插件（2026-12-25 审计后托管，先审后更新）
+
+原第三方插件全部改为本仓托管：更新时先审计 diff 再推送，不再跟随作者 main 分支自动更新。审计明细见 loon-audit/audit.md（本地）。
+
+| 插件 | 功能 | 来源 | 审计结论 |
+|---|---|---|---|
+| adblock-all | 广告拦截合并版：规则 3279 + 重写 1695 + 脚本行 51 | fmz200 合集 + Keli + BlockAdvertisers + HTTPDNS + 15 单项去广告 | 规则/重写合并去重；blockAds 约 100 个外部脚本舍弃，12 个单项脚本抓回审计后托管于 scripts/ |
+| dualsubs-youtube | YouTube 双语字幕/歌词 v1.6.0 | DualSubs | 脚本包下载托管；翻译走 Google/Microsoft/DeepL 接口 |
+| tiktok | TikTok 域名走 PROXY | Semporia/TikTok-Unlock | 纯规则，安全 |
+| quicksearch | Safari 命令式快捷搜索 | Kelee/莫离 | 纯重写无脚本 |
+| general-enhanced | skip-proxy/real-ip/MITM 排除 | Kelee/VirgilClyne | 无脚本 |
+| dns-enhanced | Host 映射与域名分流解析 | Kelee/VirgilClyne | 无脚本，抽查无异常指向 |
+
+### 广告合并说明
+
+- 合并源：blockAds(fmz200)、Remove_ads_by_keli、BlockAdvertisers、HTTPDNS.Block、菜鸟/哔哩哔哩/微博/高德/网易云/小红书/阿里云盘/顺丰/滴滴/淘宝/百度网盘/百度搜索/Keep/拼多多/YouTube 单项去广告。
+- 脚本型净化：仅保留 12 个已审计托管脚本（哔哩哔哩/微博/网易云/小红书/阿里云盘/淘宝/百度搜索/拼多多/YouTube）；blockAds 合集内约 100 个多作者外部脚本全部舍弃，对应 App 的脚本净化失效，规则/重写拦截不受影响。
+- kelee.one 的 4 条 jq_file 重写因抓取被拦舍弃（高德 2 条、哔哩哔哩 2 条）。
+- MITM 主机名合并 1016 个，真机观察耗电与兼容。
+- 已删除不托管：Kelee Spotify（与自研重复）、节点检测工具（与自研重复）、Sub-Store/Script-Hub/远程资源转换器/订阅合集（工具型，作用与风险见审计表）。
