@@ -1,5 +1,5 @@
 #!name = IP 质检
-#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/Other_icon/120px/Node_detection_tool.png
+#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/ipcheck.png
 #!desc = 双源 IP 质检（ipbot.net + ipok.io），长按节点触发；检测站点统一走 PROXY
 #!author = IKUN
 #!tag = 网络检测

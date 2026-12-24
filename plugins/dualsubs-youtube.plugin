@@ -1,5 +1,5 @@
 #!name = DualSubs YouTube 双语字幕
-#!icon = https://github.com/DualSubs/YouTube/raw/main/src/assets/icon_rounded.png
+#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/dualsubs-youtube.png
 #!desc = YouTube 双语字幕/歌词 v1.6.0，脚本自托管审计版；翻译走 Google/Microsoft/DeepL 接口
 #!author = IKUN（托管审计版，来源见 README）
 #!tag = 字幕
