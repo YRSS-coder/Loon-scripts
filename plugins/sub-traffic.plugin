@@ -1,5 +1,5 @@
 #!name = 订阅流量
-#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
+#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/sub-traffic.png
 #!desc = 多订阅流量监控：长按节点手动查，每日 09:00 自动告警；链接只存本机参数
 #!author = IKUN
 #!tag = 工具
