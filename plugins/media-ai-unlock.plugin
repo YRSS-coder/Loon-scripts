@@ -1,4 +1,5 @@
 #!name = 流媒体与 AI 解锁
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/YouTube.png
 #!desc = 检测 YouTube/Netflix/Disney+/ChatGPT/Claude/Gemini 解锁，长按节点触发；每次约下载 2-3 MB
 #!author = IKUN
 #!tag = 网络检测

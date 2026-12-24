@@ -1,4 +1,5 @@
 #!name = General 增强
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Bypass.png
 #!desc = skip-proxy/real-ip/不可 MITM 域名排除，托管审计版
 #!author = IKUN（托管审计版，来源见 README）
 #!tag = 增强
