@@ -1,0 +1,19 @@
+#!name = 订阅流量
+#!desc = 多订阅流量监控：长按节点手动查，每日 09:00 自动告警；链接只存本机参数
+#!author = IKUN
+#!tag = 工具
+#!system = iOS,iPadOS,macOS
+#!system_version = 15.0
+#!loon_version = 3.5.1(983)
+#!homepage = https://github.com/YRSS-coder/Loon-scripts
+#!date = 2026-12-25
+
+[Argument]
+SUB1 = input,"留空",tag=订阅1,desc=格式 名称::订阅链接，不用保持留空
+SUB2 = input,"留空",tag=订阅2
+SUB3 = input,"留空",tag=订阅3
+SUB4 = input,"留空",tag=订阅4
+
+[Script]
+generic then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/sub-traffic.js", {${SUB1}, ${SUB2}, ${SUB3}, ${SUB4}}) with tag="订阅流量", timeout=20
+cron "0 9 * * *" then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/sub-traffic.js", {${SUB1}, ${SUB2}, ${SUB3}, ${SUB4}}) with timeout=60, tag="订阅流量告警"

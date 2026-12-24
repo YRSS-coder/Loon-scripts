@@ -1,0 +1,37 @@
+#!name = Spotify Premium
+#!desc = 会员配置、首页与播放页去广告，歌词补全与双语翻译（移植自 Reukix/ukix，由 Surge 模块转换）
+#!author = IKUN
+#!tag = 应用增强
+#!system = iOS,iPadOS,macOS
+#!system_version = 15.0
+#!loon_version = 3.5.1(983)
+#!homepage = https://github.com/YRSS-coder/Loon-scripts
+#!date = 2026-12-25
+
+[Argument]
+Lyrics = switch,true,tag=歌词补全
+Translate = switch,true,tag=歌词翻译
+TargetLanguage = input,"zh-CN",tag=翻译目标语言
+
+[Rule]
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
+DOMAIN,aet.spotify.com,REJECT
+
+[Rewrite]
+request if ${url} ~= /^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon/i then reject(200)
+request if ${url} ~= /^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\//i then reject(200)
+request if ${url} ~= /^https:\/\/.*37i9dQZF1EYkqdzj48dyYq/i then reject(200)
+request if ${url} ~= /^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service/i then response.body.mock("text", "", 200)
+
+[Script]
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/casita\/v1\/home\/default\/?(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/spotify-home.js") with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify首页"
+response if ${url} ~= /^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse/i then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/spotify-search.js") with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify搜索"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/scrollsita\/v[0-9]+\/scroll\/spotify:[^?#]+(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/spotify-lyrics.js", {${Lyrics}, ${Translate}, ${TargetLanguage}}) with requires_body=true, binary_body_mode=true, timeout=15, tag="Spotify滚动歌词"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/color-lyrics\/v2\/track\/[A-Za-z0-9]{22}(?:\/image\/[^/?#]+)?\/?(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/spotify-lyrics.js", {${Lyrics}, ${Translate}, ${TargetLanguage}}) with requires_body=true, binary_body_mode=true, timeout=30, tag="Spotify歌词"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:extended-metadata\/v0\/extended-metadata|metadata\/4\/track\/[a-fA-F0-9]{32})(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/spotify-lyrics.js", {${Lyrics}, ${Translate}, ${TargetLanguage}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify元数据"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/connect-state\/v1\/devices\/[^/?#]+\/?(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/spotify-lyrics.js", {${Lyrics}, ${Translate}, ${TargetLanguage}}) with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify播放状态"
+response if ${url} ~= /^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$/i then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/spotify-proto.js") with requires_body=true, binary_body_mode=true, timeout=10, tag="Spotify会员配置"
+
+[MitM]
+hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
+# 注：Surge 版 Header Rewrite（删 if-none-match）Loon Rewrite v2 语法待真机确认，暂未转换

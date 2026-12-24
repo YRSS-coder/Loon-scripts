@@ -1,0 +1,17 @@
+#!name = 流媒体与 AI 解锁
+#!desc = 检测 YouTube/Netflix/Disney+/ChatGPT/Claude/Gemini 解锁，长按节点触发；每次约下载 2-3 MB
+#!author = IKUN
+#!tag = 网络检测
+#!system = iOS,iPadOS,macOS
+#!system_version = 15.0
+#!loon_version = 3.5.1(983)
+#!homepage = https://github.com/YRSS-coder/Loon-scripts
+#!date = 2026-12-25
+
+[Argument]
+Proxy = input,"跟随规则",tag=策略,desc=填节点/策略组名指定出口，填跟随规则按规则走
+StreamingProxy = input,"同Proxy",tag=流媒体策略
+AIProxy = input,"同Proxy",tag=AI策略
+
+[Script]
+generic then script("https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/scripts/media-ai-unlock.js", {${Proxy}, ${StreamingProxy}, ${AIProxy}}) with tag="解锁检测", timeout=60

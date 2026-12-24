@@ -1,0 +1,16 @@
+#!name = Google全服务重定向
+#!desc = 将 Google.cn 所有服务重定向至 .com（由 Surge 模块转换）
+#!author = IKUN
+#!tag = 重定向
+#!system = iOS,iPadOS,macOS
+#!system_version = 15.0
+#!loon_version = 3.5.1(983)
+#!homepage = https://github.com/YRSS-coder/Loon-scripts
+#!date = 2026-12-25
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/(g|google)\.cn\/?$/i then redirect(307, "https://www.google.com")
+request if ${url} ~= /^https?:\/\/([\w-]+)\.google\.cn(\/.*)?$/i as m then redirect(307, "https://" + m[1] + ".google.com" + (m[2] || ""))
+
+[MitM]
+hostname = *.google.cn, *.g.cn
