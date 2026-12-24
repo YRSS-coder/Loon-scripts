@@ -1,5 +1,5 @@
 #!name = Spotify Premium
-#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/spotify-premium.svg
+#!icon = https://github.com/DualSubs/Spotify/raw/main/src/assets/icon_rounded.png
 #!desc = 会员配置、首页与播放页去广告，歌词补全与双语翻译（移植自 Reukix/ukix，由 Surge 模块转换）
 #!author = IKUN
 #!tag = 应用增强

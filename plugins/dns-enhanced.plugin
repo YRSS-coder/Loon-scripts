@@ -1,5 +1,5 @@
 #!name = DNS 增强
-#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/dns-enhanced.svg
+#!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Server.png
 #!desc = 域名分流解析与 Host 映射，托管审计版
 #!author = IKUN（托管审计版，来源见 README）
 #!tag = DNS

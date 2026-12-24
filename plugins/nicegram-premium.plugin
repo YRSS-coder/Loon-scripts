@@ -1,5 +1,5 @@
 #!name = Nicegram Premium
-#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/nicegram-premium.svg
+#!icon = https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Telegram.png
 #!desc = 改写 nicegram.cloud user/info 订阅字段（本地显示层，由 Surge 模块转换）
 #!author = IKUN
 #!tag = 应用增强
