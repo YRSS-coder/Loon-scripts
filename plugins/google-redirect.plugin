@@ -1,5 +1,5 @@
 #!name = Google全服务重定向
-#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/google-redirect.png
+#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/google-redirect.png?v=2
 #!desc = 将 Google.cn 所有服务重定向至 .com（由 Surge 模块转换）
 #!author = IKUN
 #!tag = 重定向

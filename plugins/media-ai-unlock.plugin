@@ -1,5 +1,5 @@
 #!name = 流媒体与 AI 解锁
-#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/media-ai-unlock.png
+#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/media-ai-unlock.png?v=2
 #!desc = 检测 YouTube/Netflix/Disney+/ChatGPT/Claude/Gemini 解锁，长按节点触发；每次约下载 2-3 MB
 #!author = IKUN
 #!tag = 网络检测

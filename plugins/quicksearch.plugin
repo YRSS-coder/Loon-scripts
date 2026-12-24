@@ -1,5 +1,5 @@
 #!name = 超级搜索
-#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/quicksearch.png
+#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/quicksearch.png?v=2
 #!desc = Safari 命令式快捷搜索（DuckDuckGo 前缀跳转），托管审计版
 #!author = IKUN（托管审计版，来源见 README）
 #!tag = 搜索
