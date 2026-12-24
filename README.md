@@ -37,7 +37,7 @@ sub-traffic 去掉了 Surge 专属的 mitce 本机累计消耗行；ipcheck 的�
 
 | 插件 | 功能 | 来源 | 审计结论 |
 |---|---|---|---|
-| adblock-all | 广告拦截合并版：规则 3279 + 重写 1695 + 脚本行 51 | fmz200 合集 + Keli + BlockAdvertisers + HTTPDNS + 15 单项去广告 | 规则/重写合并去重；blockAds 约 100 个外部脚本舍弃，12 个单项脚本抓回审计后托管于 scripts/ |
+| adblock-all | 广告拦截合并版：重写 1695 + 脚本行 51，纯规则移至 rules/adblock.list 远程规则集 3160 条 | fmz200 合集 + Keli + BlockAdvertisers + HTTPDNS + 15 单项去广告 | 规则/重写合并去重；blockAds 约 100 个外部脚本舍弃，12 个单项脚本抓回审计后托管于 scripts/ |
 | dualsubs-youtube | YouTube 双语字幕/歌词 v1.6.0 | DualSubs | 脚本包下载托管；翻译走 Google/Microsoft/DeepL 接口 |
 | tiktok | TikTok 域名走 PROXY | Semporia/TikTok-Unlock | 纯规则，安全 |
 | quicksearch | Safari 命令式快捷搜索 | Kelee/莫离 | 纯重写无脚本 |
@@ -51,3 +51,7 @@ sub-traffic 去掉了 Surge 专属的 mitce 本机累计消耗行；ipcheck 的�
 - kelee.one 的 4 条 jq_file 重写因抓取被拦舍弃（高德 2 条、哔哩哔哩 2 条）。
 - MITM 主机名合并 1016 个，真机观察耗电与兼容。
 - 已删除不托管：Kelee Spotify（与自研重复）、节点检测工具（与自研重复）、Sub-Store/Script-Hub/远程资源转换器/订阅合集（工具型，作用与风险见审计表）。
+
+## 目录
+- `plugins/` 14 个插件；`scripts/` 托管脚本；`icons/` 插件图标 14 + `icons/groups/` 策略组图标 7；`rules/adblock.list` 广告远程规则集（3160 条，去重去冗余）。
+- MITM 名单不含银行/支付/政务域名与宽泛通配（如 *.com.cn）。
