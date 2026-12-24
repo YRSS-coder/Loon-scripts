@@ -1,5 +1,5 @@
 #!name = DNS 自检
-#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/dns-leak-check.png
+#!icon = https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/icons/dns-leak-check.svg
 #!desc = 节点列表长按触发：看当前 DNS、网络与出口 IP；外联仅 ip-api.com
 #!author = IKUN
 #!tag = 工具
