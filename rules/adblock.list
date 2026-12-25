@@ -1051,7 +1051,6 @@ DOMAIN-SUFFIX, pgdt.ugdtimg.com, REJECT
 DOMAIN-SUFFIX, adclick.g.doublecklick.net, REJECT
 DOMAIN,da.bridgeturbo.com,REJECT
 DOMAIN,adx-os.bridgeturbo.com,REJECT
-DOMAIN,adx-bj.anythinktech.com,REJECT
 DOMAIN,mobads.baidu.com,REJECT
 DOMAIN-SUFFIX, ad.3839.com, REJECT
 DOMAIN-SUFFIX, hxsame.hexun.com, REJECT
@@ -1360,7 +1359,6 @@ DOMAIN,sdk.beizi.biz,REJECT
 DOMAIN,api-htp.beizi.biz,REJECT
 DOMAIN-SUFFIX,admobile.top,REJECT
 DOMAIN,gdfp.gifshow.com,REJECT
-DOMAIN,open.e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,adukwai.com,REJECT
 DOMAIN,adx.adtaipo.com,REJECT
 DOMAIN,adx.kuaiyiad.com,REJECT
@@ -1668,7 +1666,6 @@ DOMAIN, a-remad.qm989.com, REJECT
 DOMAIN-SUFFIX,gdt.qq.com, REJECT
 DOMAIN, qzs.gdtimg.com, REJECT
 DOMAIN, mobads-pre-config.cdn.bcebos.com, REJECT
-DOMAIN, pgdt.ugdtimg.com, REJECT
 DOMAIN-SUFFIX, g3.iqilu.com, REJECT
 DOMAIN-SUFFIX, g4.iqilu.com, REJECT
 DOMAIN-KEYWORD,adm3.autoimg.cn, REJECT
@@ -1775,8 +1772,6 @@ DOMAIN, tmead.y.qq.com-NO-DROP, REJECT
 DOMAIN, oth.str.mdt.qq.com, REJECT
 DOMAIN, h.trace.qq.com, REJECT
 DOMAIN, sdk.e.qq.com, REJECT
-DOMAIN, p.l.qq.com, REJECT
-DOMAIN, us.l.qq.com, REJECT
 DOMAIN, tangram.e.qq.com, REJECT
 DOMAIN, tmeadbak.y.qq.com-NO-DROP, REJECT
 DOMAIN-SUFFIX, imtmp.net, REJECT
@@ -2605,7 +2600,6 @@ DOMAIN-SUFFIX, adx-core.youku.com, REJECT
 DOMAIN-SUFFIX, adx-open-service.youku.com, REJECT
 DOMAIN-SUFFIX, rhdc-acs.youku.com, REJECT
 DOMAIN, httpdns.alicdn.com, REJECT
-DOMAIN, adsmind.ugdtimg.com, REJECT
 DOMAIN, amdc.m.youku.com, REJECT
 DOMAIN, apiv4-iyes.youku.com, REJECT
 DOMAIN, yk-ssp.ad.youku.com, REJECT
@@ -2848,12 +2842,7 @@ DOMAIN-SUFFIX, popadshop.com, REJECT
 DOMAIN-SUFFIX, admobile.vip, REJECT
 DOMAIN-SUFFIX, yksdks.com, REJECT
 DOMAIN-SUFFIX, dutils.com, REJECT
-DOMAIN, init.sms.mob.com, DIRECT
-DOMAIN, sdkapi.sms.mob.com, DIRECT
-DOMAIN, code.sms.mob.com, DIRECT
 DOMAIN-SUFFIX, mob.com, REJECT
-DOMAIN, smartop-sdkapi.jiguang.cn, DIRECT
-DOMAIN, sdk.verification.jiguang.cn, DIRECT
 DOMAIN-SUFFIX, jiguang.cn, REJECT
 DOMAIN-SUFFIX, jpush.cn, REJECT
 DOMAIN-SUFFIX, jpush.io, REJECT

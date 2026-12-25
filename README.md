@@ -50,7 +50,7 @@ Loon → 配置 → 规则 → 远程规则 → + → 填入链接，策略选 R
 
 `https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/rules/adblock.list`
 
-3160 条广告拦截规则（去重去冗余），与广告拦截合并版插件配套。
+3149 条广告拦截规则（去重去冗余），与广告拦截合并版插件配套。
 注意 Loon 本地规则优先于远程规则：本地若有 google 等关键词走代理的
 规则，Google 广告域名会被本地规则先命中，需要在本地规则顶部补
 googlesyndication / googleadservices / google-analytics /
