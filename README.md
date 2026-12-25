@@ -56,12 +56,6 @@ Loon → 配置 → 规则 → 远程规则 → + → 填入链接，策略选 R
 googlesyndication / googleadservices / google-analytics /
 googletagmanager 的 REJECT 规则。
 
-## 未转换（依赖 Surge 独有 API，Loon 无对应接口）
-
-- ip-group-purity（IP 纯净度批检）：需枚举策略组节点逐个指定出口发请求
-- tailscale-retry（Tailscale 重连）：需改 Surge [Tailscale] 配置段
-- network-info（Network Info Panel）：深度依赖 Surge 环境信息
-
 ## Layout
 
 - `plugins/` — .plugin files, script paths point at this repo
