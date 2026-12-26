@@ -62,7 +62,8 @@ googletagmanager 的 REJECT 规则。
 - `scripts/` — pinned script copies (paths are stable; do not rename,
   installed plugins reference them)
 - `icons/` — plugin icons; `icons/groups/` — policy group icons
-- `rules/adblock.list` — ad-blocking remote rule set
+- `rules/adblock.list` — ad-blocking remote rule set（合并 AWAvenue，去重去冗余约 3080 条）
+- `rules/china-loon.list` — China 国内域名直连集（blackmatrix7 China 托管版，约 3700 条）
 
 ## Sources
 
