@@ -50,7 +50,14 @@ Loon → 配置 → 规则 → 远程规则 → + → 填入链接，策略选 R
 
 `https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/rules/adblock.list`
 
-3149 条广告拦截规则（去重去冗余），与广告拦截合并版插件配套。
+约 3080 条广告拦截规则（合并 AWAvenue，去重去冗余），与广告拦截合并版插件配套。
+
+国内域名直连集（策略选 DIRECT）：
+
+`https://raw.githubusercontent.com/YRSS-coder/Loon-scripts/main/rules/china-loon.list`
+
+约 3700 条国内域名（blackmatrix7 China 托管版，审计后同步），放在 FINAL 前，
+避免国内 App 域名落兜底走代理。
 注意 Loon 本地规则优先于远程规则：本地若有 google 等关键词走代理的
 规则，Google 广告域名会被本地规则先命中，需要在本地规则顶部补
 googlesyndication / googleadservices / google-analytics /
